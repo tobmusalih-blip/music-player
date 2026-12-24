@@ -24,6 +24,13 @@ android {
         versionCode flutter.versionCode
         versionName flutter.versionName
     }
+
+    buildTypes {
+        release {
+            // Temporary signing keeps release APKs installable until a release keystore is configured.
+            signingConfig signingConfigs.debug
+        }
+    }
 }
 
 flutter {
