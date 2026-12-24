@@ -11,7 +11,10 @@ subprojects {
     project.plugins.withId("com.android.library") {
         if (project.name == "on_audio_query_android") {
             // This plugin predates AGP 8's required namespace setting.
-            project.extensions.getByName("android").namespace = "com.lucasjosino.on_audio_query"
+            def androidExtension = project.extensions.getByName("android")
+            androidExtension.namespace = "com.lucasjosino.on_audio_query"
+            androidExtension.compileOptions.sourceCompatibility = JavaVersion.VERSION_17
+            androidExtension.compileOptions.targetCompatibility = JavaVersion.VERSION_17
         }
     }
 }
